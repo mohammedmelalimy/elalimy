@@ -2,9 +2,17 @@
 
 import { useEffect, useState } from 'react';
 
-const phrases = ['web experiences.', 'digital solutions.', 'e-commerce stores.'];
+const phrases = ['web applications.', 'REST APIs.', 'e-commerce sites.'];
 
 export default function TypingText() {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setReduced(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
   const [deleting, setDeleting] = useState(false);
@@ -12,6 +20,7 @@ export default function TypingText() {
   const phrase = phrases[phraseIndex];
 
   useEffect(() => {
+    if (reduced) return;
     const isComplete = charIndex === phrase.length;
     const isEmpty = charIndex === 0;
 
@@ -36,11 +45,11 @@ export default function TypingText() {
     }, delay);
 
     return () => clearTimeout(timer);
-  }, [charIndex, deleting, phrase, phraseIndex]);
+  }, [charIndex, deleting, phrase, phraseIndex, reduced]);
 
   return (
     <span className="text-[#06B6D4] light:text-[#087F99]" aria-label={phrase}>
-      <span aria-hidden="true">{phrase.slice(0, charIndex)}</span>
+      <span aria-hidden="true">{reduced ? phrases[0] : phrase.slice(0, charIndex)}</span>
 
       <span
         aria-hidden="true"

@@ -103,9 +103,7 @@ export default function AboutPreview() {
               data-about-copy
               className="mt-4 max-w-[570px] text-[14px] leading-[1.9] text-slate-400 light:text-[#526679] sm:text-[15px]"
             >
-              My background is in Computers &amp; Control Engineering. Today, I work with full-stack
-              development and Shopify, always learning and paying attention to the details that make
-              a difference.
+              My engineering background informs the way I solve problems. At BigBee, I own website and storefront delivery for 10 client brands while developing full-stack and backend projects independently.
             </p>
 
             <Link

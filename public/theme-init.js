@@ -5,7 +5,7 @@
       'data-theme',
       localStorage.getItem('elalimy-theme') === 'light' ? 'light' : 'dark'
     );
-  } catch (_error) {
+  } catch {
     document.documentElement.setAttribute('data-theme', 'dark');
   }
 })();

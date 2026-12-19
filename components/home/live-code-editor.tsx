@@ -6,13 +6,13 @@ import { Terminal } from 'lucide-react';
 const codeLines = [
   'const developer = {',
   '  name: "Mohammed Elalimy",',
-  '  role: "Full-Stack Developer",',
+  '  role: "Software Engineer",',
   '  stack: [',
-  '    "MERN",',
+  '    "React",',
   '    "Next.js",',
-  '    "Shopify",',
+  '    "Node.js",',
   '  ],',
-  '  passion: "Building digital experiences",',
+  '  focus: "Full-stack engineering",',
   '  location: "Egypt",',
   '};',
   '',
@@ -46,16 +46,23 @@ function highlightCode(line: string) {
 }
 
 export default function LiveCodeEditor() {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setReduced(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
   const [visibleChars, setVisibleChars] = useState(0);
-  const [finished, setFinished] = useState(false);
+  const finished = visibleChars >= fullCode.length;
 
   useEffect(() => {
+    if (reduced) return;
     if (visibleChars >= fullCode.length) {
-      setFinished(true);
 
       const restart = setTimeout(() => {
         setVisibleChars(0);
-        setFinished(false);
       }, 4000);
 
       return () => clearTimeout(restart);
@@ -70,9 +77,9 @@ export default function LiveCodeEditor() {
     }, delay);
 
     return () => clearTimeout(timer);
-  }, [visibleChars]);
+  }, [visibleChars, reduced]);
 
-  const displayedCode = fullCode.slice(0, visibleChars);
+  const displayedCode = reduced ? fullCode : fullCode.slice(0, visibleChars);
   const displayedLines = displayedCode.split('\n');
 
   const currentLineIndex = displayedLines.length - 1;
@@ -98,7 +105,7 @@ export default function LiveCodeEditor() {
         <div className="min-w-max px-4 font-mono text-[11px] leading-[1.6rem] sm:text-xs">
           {codeLines.map((_, index) => {
             const line = displayedLines[index] ?? '';
-            const isCurrentLine = index === currentLineIndex && !finished;
+            const isCurrentLine = index === currentLineIndex && !finished && !reduced;
 
             return (
               <div key={index} className="flex min-h-[1.6rem]">
@@ -131,7 +138,7 @@ export default function LiveCodeEditor() {
             className={`h-1.5 w-1.5 rounded-full ${finished ? 'bg-green-400' : 'bg-[#06B6D4]'}`}
           />
 
-          {finished ? 'Build complete' : 'Writing code...'}
+          {finished || reduced ? 'Profile ready' : 'Writing profile...'}
         </span>
       </div>
     </div>

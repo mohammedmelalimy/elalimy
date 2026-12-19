@@ -139,7 +139,7 @@ export default function MyExpertise() {
               href="/contact"
               className="group mt-7 inline-flex items-center gap-2 border-b border-[#06B6D4]/40 pb-2 text-sm font-medium text-[#06B6D4] transition-colors duration-300 hover:border-[#06B6D4] hover:text-[#67E8F9] light:hover:text-[#07849A]"
             >
-              Let's work together
+              Let&apos;s work together
               <ArrowUpRight
                 size={16}
                 aria-hidden="true"

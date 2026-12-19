@@ -1,6 +1,5 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import LogoMark from './logo-mark';
 import { ArrowUp, Mail } from 'lucide-react';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
@@ -27,12 +26,6 @@ const socials = [
 ] as const;
 
 export default function SiteFooter() {
-  const [year, setYear] = useState(2026);
-
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
-
   return (
     <footer
       id="site-footer"

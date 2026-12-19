@@ -7,57 +7,10 @@ import { ArrowUpRight, ExternalLink } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-type Project = {
-  id: string;
-  index: string;
-  title: string;
-  category: string;
-  description: string;
-  stack: string[];
-  screenshot: string;
-  screenshotMobile: string;
-  liveUrl: string;
-};
+import { clientProjects, type ClientProject as Project } from '@/lib/portfolio';
 
-const featuredProject: Project = {
-  id: 'sapihive',
-  index: '01',
-  title: 'SapiHive',
-  category: 'Corporate Website / Workforce',
-  description:
-    'A bilingual digital experience bringing five specialist workforce services together under one distinctive identity.',
-  stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'GSAP'],
-  screenshot: '/projects/sapihive-desktop.webp',
-  screenshotMobile: '/projects/sapihive-mobile.webp',
-  liveUrl: 'https://www.sapihive.com/en'
-};
-
-const otherProjects: Project[] = [
-  {
-    id: 'dermalyze',
-    index: '02',
-    title: 'Dermalyze',
-    category: 'Healthcare / Corporate Website',
-    description:
-      'A modern experience connecting dermatological technology, device discovery, and business partnerships.',
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
-    screenshot: '/projects/dermalyze-desktop.webp',
-    screenshotMobile: '/projects/dermalyze-mobile.webp',
-    liveUrl: 'https://dermlyze.com/'
-  },
-  {
-    id: 'decoviamaison',
-    index: '03',
-    title: 'Decovia Maison',
-    category: 'Luxury Interiors / Shopify',
-    description:
-      'An elegant e-commerce experience showcasing curated furniture, Murano lighting, and decorative art.',
-    stack: ['Shopify', 'Liquid', 'JavaScript'],
-    screenshot: '/projects/decoviamaison-desktop.webp',
-    screenshotMobile: '/projects/decoviamaison-mobile.webp',
-    liveUrl: 'https://decoviamaison.com/'
-  }
-];
+const featuredProject = clientProjects[0];
+const otherProjects = clientProjects.slice(1, 3);
 
 function ProjectCover({ project, featured = false }: { project: Project; featured?: boolean }) {
   return (
@@ -79,8 +32,7 @@ function ProjectCover({ project, featured = false }: { project: Project; feature
       />
       <Image
         src={project.screenshot}
-        alt=""
-        aria-hidden="true"
+        alt={`${project.title} desktop website preview`}
         fill
         sizes={
           featured
@@ -202,7 +154,7 @@ export default function SelectedWork() {
               className="mb-3 flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#06B6D4]"
             >
               <span className="h-px w-7 bg-[#06B6D4]" />
-              Selected Work
+              Client Work
             </p>
             <div className="overflow-hidden pb-1">
               <h2
@@ -210,22 +162,22 @@ export default function SelectedWork() {
                 data-work-heading
                 className="text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.09] tracking-[-0.05em]"
               >
-                Ideas turned into <span className="text-[#06B6D4]">reality.</span>
+                Selected <span className="text-[#06B6D4]">client work.</span>
               </h2>
             </div>
             <p
               data-work-heading-detail
               className="mt-3 max-w-xl text-sm leading-6 text-slate-400 light:text-[#526679]"
             >
-              A selection of real projects — designed and developed with purpose.
+              Websites and storefronts delivered for real businesses.
             </p>
           </div>
           <Link
             data-work-heading-detail
-            href="/projects"
+            href="/work"
             className="inline-flex w-fit shrink-0 items-center gap-2 border-b border-white/20 pb-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-[#06B6D4] hover:text-[#06B6D4] light:border-[#BCD1DE] light:text-[#385268]"
           >
-            View All Projects <ArrowUpRight size={15} />
+            View All Client Work <ArrowUpRight size={15} />
           </Link>
         </div>
 
@@ -239,7 +191,7 @@ export default function SelectedWork() {
             <div className="order-2 flex min-w-0 flex-col justify-between gap-5 p-5 sm:p-6 md:order-1 lg:p-7">
               <div className="flex items-center justify-between gap-3">
                 <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#06B6D4]">
-                  Featured Project / {featuredProject.index}
+                  Featured client project
                 </span>
                 <span className="text-slate-500 light:text-[#657B8B]" aria-hidden="true">
                   <ArrowUpRight size={18} />
@@ -279,7 +231,7 @@ export default function SelectedWork() {
                 <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
                   <div className="flex items-center justify-between gap-3">
                     <span className="min-w-0 truncate font-mono text-[10px] uppercase tracking-[0.12em] text-[#06B6D4]">
-                      {project.index} / {project.category}
+                      {project.category}
                     </span>
                     <LiveLink project={project} compact />
                   </div>

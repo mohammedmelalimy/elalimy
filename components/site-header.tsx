@@ -12,7 +12,7 @@ import ThemeToggle from './theme-toggle';
 const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
-  { label: 'Projects', href: '/projects' },
+  { label: 'Engineering Projects', href: '/projects' },
   { label: 'Client Work', href: '/work' },
   { label: 'Contact', href: '/contact' }
 ] as const;
@@ -37,7 +37,8 @@ export default function SiteHeader() {
   }, []);
 
   useEffect(() => {
-    setMenuOpen(false);
+    const frame = requestAnimationFrame(() => setMenuOpen(false));
+    return () => cancelAnimationFrame(frame);
   }, [pathname]);
 
   // Keep the floating CV button away from the global footer.

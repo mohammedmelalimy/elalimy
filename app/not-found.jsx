@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export default function NotFound() {
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#050B12] px-6 text-white light:bg-[#F7FAFC] light:text-[#122638]">
+    <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#050B12] px-6 text-white light:bg-[#F7FAFC] light:text-[#122638]">
       {/* Background glow */}
       <div
         aria-hidden="true"
@@ -25,7 +25,7 @@ export default function NotFound() {
         <h2 className="mt-6 text-3xl font-semibold tracking-tight sm:text-4xl">Page not found.</h2>
 
         <p className="mx-auto mt-4 max-w-md text-base leading-7 text-slate-400 light:text-[#526679]">
-          Looks like this page doesn't exist. Let's get you back to where the good stuff is.
+          This page could not be found. Return home or explore the engineering projects.
         </p>
 
         <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
@@ -48,6 +48,6 @@ export default function NotFound() {
           &gt; elalimy<span className="text-[#06B6D4]">_</span>
         </div>
       </div>
-    </main>
+    </section>
   );
 }

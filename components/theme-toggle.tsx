@@ -25,9 +25,8 @@ export default function ThemeToggle() {
     } catch {
       // The toggle still works if storage is unavailable.
     }
-    setTheme(readTheme());
-
     const syncTheme = () => setTheme(readTheme());
+    const frame = requestAnimationFrame(syncTheme);
     const syncStorage = (event: StorageEvent) => {
       if (event.key !== STORAGE_KEY) return;
       document.documentElement.setAttribute(
@@ -39,6 +38,7 @@ export default function ThemeToggle() {
     window.addEventListener(CHANGE_EVENT, syncTheme);
     window.addEventListener('storage', syncStorage);
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener(CHANGE_EVENT, syncTheme);
       window.removeEventListener('storage', syncStorage);
     };

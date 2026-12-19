@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mohammed Elalimy — Software Engineering Portfolio
 
-## Getting Started
+Next.js App Router, TypeScript, Tailwind CSS 4, GSAP and Motion. The current project preserves the dark/cyan visual identity, light theme and original motion system.
 
-First, run the development server:
+## Run locally
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Install the project's existing pinned dependencies: `pnpm install --frozen-lockfile`.
+2. Copy `.env.example` to `.env.local` and set the existing Web3Forms access key if you want to enable contact submissions. The email, LinkedIn and WhatsApp links work without the key. Keep your real environment file out of source control.
+3. `pnpm dev`
+4. Production: `pnpm build` then `pnpm start`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Routes
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `/` — introduction, engineering projects and selected client work.
+- `/projects` — StockFlow, Courses Management Platform and Moshtari.
+- `/projects/stockflow` — architecture, authentication implementation and roadmap.
+- `/work` — four detailed client projects, three additional client links.
+- `/about` — experience, training, tools, education and languages.
+- `/contact` — existing Web3Forms integration and direct contact options.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Content updates
 
-## Learn More
+- Project links and descriptions: `lib/portfolio.ts`.
+- Client screenshots: `public/projects/` (original supplied assets).
+- Resume: `public/mohamedelalimy.pdf` (updated to the reviewed one-page CV).
+- About content: `components/about/about-page-content.tsx`.
+- SEO: page metadata, `app/sitemap.ts`, `app/robots.ts`, Person structured data.
 
-To learn more about Next.js, take a look at the following resources:
+StockFlow's deployed authentication is explicitly separated from planned inventory/tenant-level authorization. The architecture graphic is explanatory, not a screenshot of the application. The portfolio does not represent unconfirmed project features or private client artifacts.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Replace the source in your existing repository (keep your existing Vercel project and environment settings), then deploy as usual. No deployment or changes to external repositories are performed by this ZIP. If starting a fresh deployment, restore the environment variable above. Confirm live external demo links and contact delivery before publishing.

@@ -185,15 +185,15 @@ function DeveloperStatus() {
           </p>
 
           <p className="pl-4">
-            location: <span className="text-cyan-400 light:text-[#087F99]">"Egypt"</span>,
+            location: <span className="text-cyan-400 light:text-[#087F99]">&quot;Egypt&quot;</span>,
           </p>
 
           <p className="pl-4">
-            focus: <span className="text-cyan-400 light:text-[#087F99]">"Full-Stack & Shopify"</span>,
+            focus: <span className="text-cyan-400 light:text-[#087F99]">&quot;Full-Stack Engineering&quot;</span>,
           </p>
 
           <p className="pl-4">
-            availability: <span className="text-cyan-400 light:text-[#087F99]">"Open for opportunities"</span>
+            availability: <span className="text-cyan-400 light:text-[#087F99]">&quot;Open for opportunities&quot;</span>
           </p>
 
           <p>{'};'}</p>
@@ -218,7 +218,7 @@ function ResponseConsole({ status, errorMessage }: { status: SubmitStatus; error
         {status === 'idle' && (
           <>
             <p className="text-slate-400 light:text-[#526679]">
-              <span className="text-purple-400 light:text-[#7C3AED]">const</span> response = "Waiting for your message";
+              <span className="text-purple-400 light:text-[#7C3AED]">const</span> response = &quot;Waiting for your message&quot;;
             </p>
 
             <p className="flex items-center gap-2 text-cyan-400 light:text-[#087F99]">
@@ -248,7 +248,7 @@ function ResponseConsole({ status, errorMessage }: { status: SubmitStatus; error
 
             <p className="text-slate-300 light:text-[#385268]">Thanks for reaching out.</p>
 
-            <p className="text-slate-400 light:text-[#526679]">I'll get back to you as soon as possible.</p>
+            <p className="text-slate-400 light:text-[#526679]">I&apos;ll get back to you as soon as possible.</p>
 
             <p className="text-cyan-400 light:text-[#087F99]">&gt; Ready for the next message_</p>
           </>
@@ -293,7 +293,7 @@ export default function ContactSection() {
     }
   }
 
-  // Submit form to Next.js API
+  // Submit through the existing Web3Forms integration
 
 async function handleSubmit(event: FormEvent<HTMLFormElement>) {
   event.preventDefault();
@@ -307,7 +307,7 @@ async function handleSubmit(event: FormEvent<HTMLFormElement>) {
 
   if (!accessKey) {
     setStatus('error');
-    setErrorMessage('Web3Forms Access Key is missing.');
+    setErrorMessage('The contact form is not configured. Please email me directly.');
     return;
   }
 
@@ -403,13 +403,13 @@ async function handleSubmit(event: FormEvent<HTMLFormElement>) {
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         {/* Small top heading */}
         <motion.div {...reveal} className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3 font-mono text-xs tracking-[0.18em] text-[#06B6D4]">
+          <h1 className="flex items-center gap-3 font-mono text-xs tracking-[0.18em] text-[#06B6D4]">
             <span className="h-2 w-2 rounded-full bg-[#06B6D4]" />
 
             {'// CONTACT'}
 
-            <span className="h-px w-16 bg-cyan-500/20" />
-          </div>
+            <span className="h-px w-16 bg-cyan-500/20" aria-hidden="true" />
+          </h1>
 
           <div className="font-mono text-xs text-slate-500 light:text-[#667C8C]">
             &gt; Let&apos;s build something together

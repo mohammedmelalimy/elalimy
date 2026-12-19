@@ -27,24 +27,24 @@ const journey: JourneyItem[] = [
     organization: 'BigBee Marketing Agency & Advertising',
     location: 'Cairo, Egypt',
     kind: 'work',
-    summary: 'My day-to-day is turning real client requirements into working web experiences.',
+    summary: 'I own end-to-end website and e-commerce delivery as the sole developer and technical point of contact for 10 client brands.',
     details: [
       'Building Next.js, React, TypeScript and Tailwind websites with reusable components, responsive layouts, routing and SEO metadata.',
-      'Connecting REST APIs and creating backend and AI automations with n8n, webhooks and third-party services.',
-      'Customizing Shopify and Salla storefronts, product pages, collections and navigation.'
+      'Managing requirements, deployment, maintenance and troubleshooting across client websites.',
+      'Developing custom Shopify wishlist, cart, product and collection interfaces with Liquid, JavaScript and CSS; customizing Salla storefronts.'
     ]
   },
   {
     id: 'areeb',
-    date: 'Jul 2026',
+    date: 'Jul — Aug 2026',
     title: 'Full-Stack Development Intern',
     organization: 'Areeb Technology',
     location: 'Egypt',
     kind: 'internship',
-    summary: 'A hands-on opportunity to work across both sides of an application.',
+    summary: 'A one-month introductory software development internship.',
     details: [
-      'Developed frontend and backend features with API integrations.',
-      'Worked on debugging and improving application functionality.'
+      'Participated in introductory sessions on software development workflows.',
+      'Completed basic hands-on development tasks.'
     ]
   },
   {
@@ -56,9 +56,8 @@ const journey: JourneyItem[] = [
     kind: 'training',
     summary: 'Where I deepened my full-stack development foundations through practical training.',
     details: [
-      'Developed applications using React, Next.js, Node.js, Express and MongoDB / Mongoose.',
-      'Built and consumed REST APIs, worked with multi-collection databases and JWT-based authentication / authorization.',
-      'Practiced Git workflows, Agile / Scrum, debugging, API testing and production-oriented development.'
+      'Completed full-stack development training in React, Next.js, Node.js, Express.js, MongoDB and REST APIs.',
+      'Built a courses management backend with MVC, JWT authentication, validation and pagination.'
     ]
   },
   {
@@ -70,43 +69,18 @@ const journey: JourneyItem[] = [
     kind: 'education',
     summary: 'The engineering foundation behind the way I approach problems.',
     details: [
-      'Overall grade: Very Good · GPA approximately 3.4 / 4.0.',
-      'Graduation project grade: Excellent.'
+      'Overall grade: Very Good.',
+      'Graduation project: E-Learning Platform (Excellent); implemented AI-based course video translation and automated summarization.'
     ]
   }
 ];
 
 const technicalSkills = [
   { label: 'Languages', items: ['JavaScript (ES6+)', 'TypeScript', 'HTML5', 'CSS3', 'SQL'] },
-  {
-    label: 'Frontend',
-    items: ['React.js', 'Next.js', 'Redux', 'Zustand', 'React Query', 'Tailwind CSS']
-  },
-  {
-    label: 'Backend',
-    items: ['Node.js', 'Express.js', 'RESTful APIs', 'Authentication & Authorization', 'JWT']
-  },
-  { label: 'Databases', items: ['MongoDB', 'Mongoose', 'SQL Server'] },
-  { label: 'Forms & validation', items: ['React Hook Form', 'Formik', 'Yup', 'Zod'] },
-  {
-    label: 'Tools & platforms',
-    items: ['Git', 'GitHub', 'Postman', 'Vite', 'n8n', 'Shopify', 'Salla']
-  },
-  {
-    label: 'Engineering',
-    items: [
-      'OOP',
-      'Data Structures',
-      'API Integration',
-      'Component Architecture',
-      'Debugging',
-      'Performance Optimization'
-    ]
-  },
-  {
-    label: 'Workflow',
-    items: ['Agile / Scrum', 'Git Workflows', 'Code Review', 'Responsive Design', 'CI/CD']
-  }
+  { label: 'Frontend', items: ['React.js', 'Next.js (App Router)', 'Redux Toolkit', 'Zustand', 'TanStack Query', 'Tailwind CSS'] },
+  { label: 'Backend & databases', items: ['Node.js', 'Express.js', 'REST APIs', 'JWT', 'MongoDB', 'Mongoose', 'SQL Server'] },
+  { label: 'Tools & platforms', items: ['Git', 'GitHub', 'Postman', 'Vite', 'Vercel', 'Render'] },
+  { label: 'Additional', items: ['Shopify', 'Liquid', 'Salla', 'React Hook Form', 'Zod', 'n8n (workflow prototypes)'] },
 ];
 
 const softSkills = ['Problem Solving', 'Communication', 'Teamwork', 'Time Management'];
@@ -500,7 +474,12 @@ export default function AboutPageContent() {
                   Professional working proficiency
                 </dd>
               </div>
+              <div className="flex items-center justify-between gap-5 border-b border-white/[0.09] pb-4 light:border-[#DCE5ED]">
+                <dt className="text-sm font-medium">Military service</dt>
+                <dd className="text-right text-xs text-slate-400 light:text-[#60768A]">Completed · Oct 2024 – Dec 2025</dd>
+              </div>
             </dl>
+            <a href="/mohamedelalimy.pdf" download="Mohammed_Elalimy_CV.pdf" className="mt-6 inline-flex w-fit items-center gap-2 rounded-lg border border-[#06B6D4]/40 px-4 py-2.5 text-sm font-medium text-[#06B6D4] hover:bg-[#06B6D4]/10 light:text-[#087F99]">Download CV <ArrowDown size={15} aria-hidden="true" /></a>
           </div>
         </div>
       </section>

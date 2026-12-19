@@ -1,12 +1,11 @@
 'use client';
 
-import { useEffect, useRef, type MouseEvent } from 'react';
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Mail } from 'lucide-react';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 
 import TypingText from '../typing-text';
 import LiveCodeEditor from './live-code-editor';
@@ -40,7 +39,7 @@ export default function HeroSection() {
     // No entrance/scroll effects if the visitor prefers reduced motion.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+    gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
       const entrance = gsap.timeline({
@@ -90,26 +89,7 @@ export default function HeroSection() {
             ease: 'power2.out'
           },
           0.45
-        )
-        .from(
-          '[data-hero-scroll-cue]',
-          { y: 12, autoAlpha: 0, duration: 0.55 },
-          '-=0.22'
         );
-
-      // The wheel travels down inside the mouse, then gently loops.
-      gsap.fromTo(
-        '[data-hero-mouse-wheel]',
-        { y: 0, opacity: 1 },
-        {
-          y: 12,
-          opacity: 0,
-          duration: 1.05,
-          ease: 'power2.inOut',
-          repeat: -1,
-          repeatDelay: 0.45
-        }
-      );
 
       // Very subtle float. This is applied to a nested element so it does
       // not conflict with the entrance and scroll transforms above.
@@ -157,33 +137,6 @@ export default function HeroSection() {
     return () => ctx.revert();
   }, []);
 
-  // Smooth GSAP scroll to the real first section, including fixed-header offset.
-  // Unlike a native #hash link, the browser doesn't jump before the animation.
-  function scrollToProjects(event: MouseEvent<HTMLAnchorElement>) {
-    const target = document.getElementById('selected-work');
-    if (!target) return;
-    event.preventDefault();
-
-    const header = document.querySelector('header');
-    const offset = Math.max(0, header?.getBoundingClientRect().bottom ?? 96) + 16;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (reduceMotion) {
-      window.scrollTo({ top: Math.max(0, window.scrollY + target.getBoundingClientRect().top - offset), behavior: 'instant' });
-      window.history.replaceState(null, '', '#selected-work');
-      return;
-    }
-
-    gsap.registerPlugin(ScrollToPlugin);
-    gsap.killTweensOf(window);
-    gsap.to(window, {
-      scrollTo: { y: target, offsetY: offset, autoKill: true },
-      duration: 1.25,
-      ease: 'power2.inOut',
-      onComplete: () => window.history.replaceState(null, '', '#selected-work')
-    });
-  }
-
   return (
     <section
       ref={sectionRef}
@@ -227,26 +180,26 @@ export default function HeroSection() {
               className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.025] px-4 py-2 font-mono text-xs text-slate-300 light:border-[#CEDBE6] light:bg-[#EDF4F8] light:text-[#385268]"
             >
               <span className="h-2 w-2 rounded-full bg-[#06B6D4] shadow-[0_0_10px_rgba(6,182,212,0.5)]" />
-              Full-Stack &amp; Shopify Developer
+              Full-Stack Software Engineer
             </div>
 
             {/* Reveal each line through its own overflow-hidden mask. */}
             <h1 className="text-[clamp(2.2rem,4vw,4.2rem)] font-bold leading-[1.13] tracking-[-0.045em]">
               <span className="block overflow-hidden">
                 <span data-hero-line className="block">
-                  I turn ideas
+                  Hi, I&apos;m Mohammed.
                 </span>
               </span>
               <span className="block overflow-hidden">
                 <span data-hero-line className="block">
-                  into real
+                  I build
                 </span>
               </span>
               <span className="relative block overflow-hidden text-[#06B6D4] light:text-[#087F99]">
                 <span data-hero-line className="relative block min-h-[1.13em]">
                   {/* Reserve space for the longest typing phrase. */}
                   <span aria-hidden="true" className="invisible block">
-                    e-commerce stores.|
+                    web applications.|
                   </span>
                   <span className="absolute inset-0">
                     <TypingText />
@@ -257,11 +210,11 @@ export default function HeroSection() {
 
             {/* Technology stack */}
             <p data-hero-stack className="mt-5 font-mono text-sm text-slate-400 md:text-base light:text-[#526679]">
-              MERN Stack
+              React &amp; Next.js
               <span className="mx-2 text-[#06B6D4]">{'//'}</span>
-              Next.js
+              TypeScript
               <span className="mx-2 text-[#06B6D4]">{'//'}</span>
-              Shopify
+              Node.js
             </p>
 
             {/* Description */}
@@ -269,8 +222,7 @@ export default function HeroSection() {
               data-hero-description
               className="mt-5 max-w-[540px] text-base leading-7 text-slate-400 light:text-[#526679]"
             >
-              I build modern web applications and e-commerce experiences with clean code, thoughtful
-              design, and a focus on performance.
+              I build web applications with React, Next.js and Node.js, from client-facing websites to backend APIs and authentication systems.
             </p>
 
             {/* Action buttons */}
@@ -280,7 +232,7 @@ export default function HeroSection() {
                 href="/projects"
                 className="inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-[#06B6D4] px-6 font-semibold text-[#061018] transition-colors duration-300 hover:bg-[#22D3EE]"
               >
-                View My Work
+                Explore Projects
                 <ArrowRight size={18} />
               </Link>
               <Link
